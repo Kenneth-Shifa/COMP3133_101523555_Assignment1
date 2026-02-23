@@ -1,0 +1,133 @@
+{
+  "info": {
+    "name": "COMP3133 Assignment 1 - Employee Management System",
+    "description": "GraphQL API + photo upload. Base URL: http://localhost:4000",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:4000" },
+    { "key": "employeeId", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "1. Signup",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"query\":\"mutation { signup(input: { username: \\\"johndoe\\\", email: \\\"john@example.com\\\", password: \\\"secret123\\\" }) { user { _id username email created_at updated_at } token message } }\"}"
+        },
+        "url": "{{baseUrl}}/graphql"
+      }
+    },
+    {
+      "name": "2. Login",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"query\":\"query { login(input: { usernameOrEmail: \\\"johndoe\\\", password: \\\"secret123\\\" }) { user { _id username email } token message } }\"}"
+        },
+        "url": "{{baseUrl}}/graphql"
+      }
+    },
+    {
+      "name": "3. Get all employees",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"query\":\"query { getAllEmployees { _id first_name last_name email designation department salary } }\"}"
+        },
+        "url": "{{baseUrl}}/graphql"
+      }
+    },
+    {
+      "name": "4. Add employee",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"query\":\"mutation { addEmployee(input: { first_name: \\\"Jane\\\", last_name: \\\"Doe\\\", email: \\\"jane.doe@company.com\\\", gender: \\\"Female\\\", designation: \\\"Developer\\\", salary: 5500, date_of_joining: \\\"2025-01-15\\\", department: \\\"Engineering\\\" }) { _id first_name last_name email designation department } }\"}"
+        },
+        "url": "{{baseUrl}}/graphql"
+      }
+    },
+    {
+      "name": "5. Get employee by eid",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"query\":\"query { getEmployeeByEid(eid: \\\"{{employeeId}}\\\") { _id first_name last_name email designation department salary } }\"}"
+        },
+        "url": "{{baseUrl}}/graphql"
+      }
+    },
+    {
+      "name": "6. Update employee by eid",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"query\":\"mutation { updateEmployee(eid: \\\"{{employeeId}}\\\", input: { designation: \\\"Senior Developer\\\", salary: 6500 }) { _id first_name last_name designation salary } }\"}"
+        },
+        "url": "{{baseUrl}}/graphql"
+      }
+    },
+    {
+      "name": "7. Delete employee by eid",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"query\":\"mutation { deleteEmployee(eid: \\\"{{employeeId}}\\\") { success message } }\"}"
+        },
+        "url": "{{baseUrl}}/graphql"
+      }
+    },
+    {
+      "name": "8. Search by designation or department",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"query\":\"query { getEmployeesByDesignationOrDepartment(department: \\\"Engineering\\\") { _id first_name last_name department designation } }\"}"
+        },
+        "url": "{{baseUrl}}/graphql"
+      }
+    },
+    {
+      "name": "9. Validation error example",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"query\":\"mutation { signup(input: { username: \\\"a\\\", email: \\\"bad\\\", password: \\\"123\\\" }) { user { username } message } }\"}"
+        },
+        "url": "{{baseUrl}}/graphql"
+      }
+    },
+    {
+      "name": "10. Upload employee photo",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [{ "key": "photo", "type": "file", "src": "" }]
+        },
+        "url": "{{baseUrl}}/api/upload-photo"
+      }
+    }
+  ]
+}
